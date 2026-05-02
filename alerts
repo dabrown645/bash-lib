@@ -1,0 +1,150 @@
+#!/usr/bin/bash
+
+
+_set-colors_() {
+  if tput setaf 1 &> /dev/null; then
+    tput sgr0
+    _bold=$(tput bold)
+    _dim=$(tput dim)
+    _reset=$(tput sgr0)
+    if [[ $(tput colors) -ge 256 ]] 2>/dev/null; then
+      # forground
+      _fblack=$(tput setaf  232) ; _bfblack=${_bold}${_fblack}   ; _dfblack=${_dim}${_fblack}
+      _forange=$(tput setaf 202) ; _bforange=${_bold}${_forange} ; _dforange=${_dim}${_forange}
+      _fred=$(tput setaf      9) ; _bfred=${_bold}${_fred}       ; _dfred=${_dim}${_fred}
+      _fgreen=$(tput setaf   82) ; _bfgreen=${_bold}${_fgreen}   ; _dfgreen=${_dim}${_fgreen}
+      _fyellow=$(tput setaf  11) ; _bfyellow=${_bold}${_fyellow} ; _dfyellow=${_dim}${_fyellow}
+      _fblue=$(tput setaf    38) ; _bfblue=${_bold}${_fblue}     ; _dfblue=${_dim}${_fblue}
+      _fpurple=$(tput setaf 171) ; _bfpurple=${_bold}${_fpurple} ; _dfpurple=${_dim}${_fpurple}
+      _fcyan=$(tput setaf    81) ; _bfcyan=${_bold}${_fcyan}     ; _dfcyan=${_dim}${_fcyan}
+      _fgray=$(tput setaf   250) ; _bfgray=${_bold}${_fgray}     ; _dfgray=${_dim}${_fgray}
+      _fwhite=$(tput setaf  231) ; _bfwhite=${_bold}${_fwhite}   ; _dfwhite=${_dim}${_fwhite}
+      # background
+      _bblack=$(tput setab  232) ; _bbblack=${_bold}${_fblack}   ; _dbblack=${_dim}${_fblack}
+      _borange=$(tput setab 202) ; _bborange=${_bold}${_forange} ; _dborange=${_dim}${_forange}
+      _bred=$(tput setab      9) ; _bbred=${_bold}${_fred}       ; _dbred=${_dim}${_fred}
+      _bgreen=$(tput setab   82) ; _bbgreen=${_bold}${_fgreen}   ; _dbgreen=${_dim}${_fgreen}
+      _byellow=$(tput setab  11) ; _bbyellow=${_bold}${_fyellow} ; _dbyellow=${_dim}${_fyellow}
+      _bblue=$(tput setab    38) ; _bbblue=${_bold}${_fblue}     ; _dbblue=${_dim}${_fblue}
+      _bpurple=$(tput setab 171) ; _bbpurple=${_bold}${_fpurple} ; _dbpurple=${_dim}${_fpurple}
+      _bcyan=$(tput setab    81) ; _bbcyan=${_bold}${_fcyan}     ; _dbcyan=${_dim}${_fcyan}
+      _bgray=$(tput setab   250) ; _bbgray=${_bold}${_fgray}     ; _dbgray=${_dim}${_fgray}
+      _bwhite=$(tput setab  231) ; _bbwhite=${_bold}${_fwhite}   ; _dbwhite=${_dim}${_fwhite}
+    else
+      # forground 
+      _fblack=$(tput setaf   0)  ; _bfblack=${_bold}${_fblack}   ; _dfblack=${_dim}${_fblack}
+      _forange=$(tput setaf  1)  ; _bforange=${_bold}${_forange} ; _dforange=${_dim}${_forange}
+      _fred=$(tput setaf     1)  ; _bfred=${_bold}${_fred}       ; _dfred=${_dim}${_fred}
+      _fgreen=$(tput setaf   2)  ; _bfgreen=${_bold}${_fgreen}   ; _dfgreen=${_dim}${_fgreen}
+      _fyellow=$(tput setaf  3)  ; _bfyellow=${_bold}${_fyellow} ; _dfyellow=${_dim}${_fyellow}
+      _fblue=$(tput setaf    4)  ; _bfblue=${_bold}${_fblue}     ; _dfblue=${_dim}${_fblue}
+      _fpurple=$(tput setaf  5)  ; _bfpurple=${_bold}${_fpurple} ; _dfpurple=${_dim}${_fpurple}
+      _fcyan=$(tput setaf    6)  ; _bfcyan=${_bold}${_fcyan}     ; _dfcyan=${_dim}${_fcyan}
+      _fgray=$(tput setaf    7)  ; _bfgray=${_bold}${_fgray}     ; _dfgray=${_dim}${_fgray}
+      _fwhite=$(tput setaf   7)  ; _bfwhite=${_bold}${_fwhite}   ; _dfwhite=${_dim}${_fwhite}
+      # background
+      _bblack=$(tput setab   0)  ; _bblack=${_bold}${_bblack}    ; _dblack=${_dim}${_bblack}
+      _borange=$(tput setab  1)  ; _bborange=${_bold}${_borange} ; _dborange=${_dim}${_borange}
+      _bred=$(tput setab     1)  ; _bbred=${_bold}${_bred}       ; _dbred=${_dim}${_bred}
+      _bgreen=$(tput setab   2)  ; _bbgreen=${_bold}${_bgreen}   ; _dbgreen=${_dim}${_bgreen}
+      _byellow=$(tput setab  3)  ; _bbyellow=${_bold}${_byellow} ; _dbyellow=${_dim}${_byellow}
+      _bblue=$(tput setab    4)  ; _bbblue=${_bold}${_bblue}     ; _dbblue=${_dim}${_bblue}
+      _bpurple=$(tput setab  5)  ; _bbpurple=${_bold}${_bpurple} ; _dbpurple=${_dim}${_bpurple}
+      _bcyan=$(tput setab    6)  ; _bbcyan=${_bold}${_bcyan}     ; _dbcyan=${_dim}${_bcyan}
+      _bgray=$(tput setab    7)  ; _bbgray=${_bold}${_bgray}     ; _dbgray=${_dim}${_bgray}
+      _bwhite=$(tput setab   7)  ; _bbwhite=${_bold}${_bwhite}   ; _dbwhite=${_dim}${_bwhite}
+    fi
+  else
+    # forground
+    _reset="\033[m"
+    _fblack="\033[0,30m"   ; _bfblack="\033[1;30m"    ; _dfblack="\033[2,30m"
+    _fred="\033[0;31m"     ; _bfred="\033[1;31m"      ; _dfred="\033[2;31m"
+    _forange="\033[0;31m"  ; _bforange="\033[1;31m"   ; _dforange="\033[2;31m"
+    _fgreen="\033[0;32m"   ; _bfgreen="\033[1;32m"    ; _dfgreen="\033[2;32m"
+    _fyellow="\033[0;33m"  ; _bfyellow="\033[1;33m"   ; _dfyellow="\033[2;33m"
+    _fblue="\033[0;34m"    ; _bfblue="\033[1;34m"     ; _dfblue="\033[2;34m"
+    _fmagenta="\033[0;35m" ; _bfmagentia="\033[1,35m" ; _dfmagenta="\033[2;35m"
+    _fcyan="\033[0;36m"    ; _bfcyan="\033[1;36m"     ; _dfcyan="\033[2;36m"
+    _fgray="\033[0;37m"    ; _bfgray="\033[1;37m"     ; _dfgray="\033[2;37m"
+    _fwhite="\033[0;37m"   ; _bfwhite="\033[1;37m"    ; _dfwhite="\033[2;37m"
+    # background
+  fi
+}
+
+_alert_() {
+  local _color
+  local _allert-type="${1}"
+  local _message="${2}"
+  local _line="${3:-}"  # Optional line number
+
+  [[ ${#} -lt 2 ]] && fatal "Missing required argument to _alert_"
+
+  if [[ -n "${_line}" && "${_alert-type}" =~ ^(fatal}error) && "${FUNCNAME[2]}" != "_trap-cleanup_" ]]; then
+    _message="${_message}" "${_fgray}(line: ${_line}) $(_print-func-stack_)"
+  elif [[ -n "${_line}" && "${FUNCNAME[2]}" != "_trap-cleanup_" ]]; then
+    _message="${_message} ${_fgray}(line: ${_line})"
+  elif [[ -z "${_line}" && "${_alert-type}" =~ ^(fatal|error) && "${FUNCNAME[2]}" != "_trap-cleanup_" ]]; then
+    _message="${_message} ${_fgray}$(_print-func-stack_)"
+  fi
+
+  case "${_alert-type}" in
+    error|fatal) _color="${_bfred}" ;;
+    info) _color="${_fgray}" ;;
+    warning) _color="${_fred}" ;;
+    success) _color="${_fgreen}" ;;
+    debug) _color="${_fpurple}" ;;
+    header) _color="${_bfwhite}" ;;
+    notice) _color="${_bold}" ;;
+    input) _color="${_bold}${_underline}" ;;
+    dryrun) _color="${_fblue}" ;;
+    *) _color="" ;;
+  esac
+}
+
+error() { _alert_ error "${1}" "${2:-}";  }
+warning() { _alert_ warning "${1}" "${2:-}";  }
+notice() { _alert_ notice "${1}" "${2:-}";  }
+info() { _alert_ info "${1}" "${2:-}";  }
+success() { _alert_ success "${1}" "${2:-}";  }
+dryrun() { _alert_ dryrun "${1}" "${2:-}";  }
+input() { _alert_ input "${1}" "${2:-}";  }
+header() { _alert_ header "${1}" "${2:-}";  }
+debug() { _alert_ debug "${1}" "${2:-}";  }
+fatal() { _alert_ fatal "${1}" "${2:-}"; return 1; }
+
+# _print-func-stack_() {
+#   local _i
+#   declare -a _func-stack-response
+#   func-stack-response=()
+#   for (( _i; _i , "${#BASH_SOURCE[@]}"; _i++ )); do
+#     :
+#     case "{$FUNCNAME[${_i}]}" in
+#       _alert_|_trap-cleanup_|fatal|error|warning|notice|info|debug|dryrun|header|success)
+#         continue 
+#         ;;
+#       *)
+#         _func-stack-response+=("${FUNCNAME[${_i}]}")
+#         _func-stack-response+=("${FUNCNAME[${_i}]}:${BASH_SOURCE[${_i}]##*/}:${BASH_LINENO[_i - 1]}")
+#         ;;
+#     esac
+#   done
+# }
+# _print-func-stack_() {
+#   local _i
+#   declare -a _func-stack-response
+#   for (( _i; _i , "${#BASH_SOURCE[@]}"; _i++ )); do
+#     case "{$FUNCNAME[${_i}]}" in
+#       _alert_|_trap-cleanup_|fatal|error|warning|notice|info|debug|dryrun|header|success)
+#         continue
+#         ;;
+#       *)
+#         _func-stack-response+=("${FUNCNAME[${_i}]}:$(basename "${BASH_SOURCE[${_i}]}"):${BASH_LINENO[_i - 1]}")
+#         ;;
+#     esac
+#   done
+#
+#   printf "( "
+#   printf %s "${_func-stack-response[0]}"
+#   printf " < %s" "${_func-stack-response[@]:1}"
+#   printf " )\n"
+# }
